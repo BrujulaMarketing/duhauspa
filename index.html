@@ -1,20 +1,26 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duhau SpA | Ingeniería Modular y Containers Premium</title>
-    <link rel="icon" type="image/svg+xml" href="imagenes/fav.svg">
-    <meta name="description" content="Soluciones de almacenamiento y espacios modulares de alta calidad en Osorno. Venta de containers de 20 pies y bodegas de 3 y 4 metros.">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duhau SpA | Bodegas, Containers y Transportes en Osorno</title>
+  <meta name="description" content="Containers de 20 pies, bodegas modulares de 3 y 4 metros y transporte de carga en Osorno: cama baja, batea, rampla plana y camión pluma.">
+  <link rel="canonical" href="https://duhauspa.cl/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Duhau SpA">
+  <meta property="og:title" content="Duhau SpA | Bodegas, Containers y Transportes en Osorno">
+  <meta property="og:description" content="Containers de 20 pies, bodegas modulares de 3 y 4 metros y transporte de carga en Osorno: cama baja, batea, rampla plana y camión pluma.">
+  <meta property="og:url" content="https://duhauspa.cl/">
+  <meta property="og:image" content="https://duhauspa.cl/imagenes/camion-con-contenedores-frontal.avif">
+  <link rel="icon" type="image/svg+xml" href="imagenes/fav.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
         /* ================= VARIABLES Y RESET ================= */
         :root {
-            var(--primary): #C1121F; 
+            --primary: #C1121F; 
             --primary-gradient: linear-gradient(135deg, #E61726, #A60F1A);
             --primary-dark: #A60F1A;
             --dark: #121212;
@@ -447,51 +453,184 @@
             70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
             100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
         }
-    </style>
+    
+        /* ===== Duhau: navegación y divisiones ===== */
+        html { scroll-behavior:smooth; scroll-padding-top: 100px; }
+        body { overflow-x: clip; }
+        .skip-link { position: absolute; top: 0; left: 0; z-index: 10001; padding: 12px; background: white; color: #121212; transform: translateY(-120%); }
+        .skip-link:focus { transform: translateY(0); }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #c1121f; outline-offset: 4px; }
+        .nav-container { gap: 1.5rem; }
+        .nav-links { display:flex; list-style:none; align-items:center; gap:1.6rem; font-size:.95rem; font-weight:600; }
+        .nav-links a { display:block; padding:.5rem 0; }
+        .nav-links a:hover,.nav-links a[aria-current="page"] { color:var(--primary); }
+        .nav-cta { padding:.65rem 1.4rem; font-size:.9rem; }
+        .nav-toggle[hidden] { display:none!important; }
+        .nav-toggle { display:none; font:600 .95rem Inter,sans-serif; border:1px solid #ddd; color:#121212; background:#fff; padding:.65rem .9rem; border-radius:8px; cursor:pointer; }
+        .division-hero { background:#151515; padding: 8rem 5% 4rem; color:#fff; }
+        .division-wrap { max-width:1200px; margin:0 auto; }
+        .division-intro { max-width:860px; margin-bottom:2rem; }
+        .division-intro .tag,.transport-hero .tag { color:#fff; background:rgba(193,18,31,.35); }
+        .division-intro h1 { font-size:clamp(2.25rem,5vw,3.7rem); letter-spacing:-1.4px; max-width:900px; }
+        .division-intro p { font-size:1.08rem; color:#d2d2d2; margin-top: .9rem; max-width:760px; }
+        .division-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; }
+        .division-card { position:relative; min-height:340px; border-radius:16px; display:flex; align-items:flex-end; isolation:isolate; overflow:hidden; border:1px solid #444; background:#2b2b2b; }
+        .division-card > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .35s; }
+        .division-card::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(0,0,0,.03) 0%,rgba(0,0,0,.30) 25%,rgba(0,0,0,.91) 100%); }
+        .division-card:hover > img { transform:scale(1.04); }
+        .division-card-content { padding:1.7rem; width:100%; }
+        .division-card-content h2 { font-size:clamp(1.45rem,3vw,2rem); margin-bottom:.5rem; }
+        .division-card-content p { color:#e6e6e6; font-size:.95rem; max-width:420px; margin-bottom:1rem; }
+        .division-card .btn { padding:.7rem 1.35rem; font-size:.9rem; }
+        .division-card-content .btn-outline { color:#fff; border-color:#fff; }
+        .divider-links { display:flex; flex-wrap:wrap; gap:.6rem 1.1rem; align-items:center; }
+        .division-shortcuts { display:none; }
+        .division-note { margin:1.2rem 0 0; font-size:.88rem; color:#c5c5c5; }
+        .division-note a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+        .benefits.container,.gallery-section.container,.faq-section.container { background:transparent; }
+        .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .benefits-grid,.gallery-grid,.faq-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+        .section-header { margin-bottom:2.5rem; }
+        .section-title { letter-spacing:-.6px; }
+        .division-callout { background: #1d1d1d; color:#fff; }
+        .callout-inner { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:3rem; padding:3.4rem 0; }
+        .callout-inner img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:16px; }
+        .callout-inner h2 { font-size:clamp(1.8rem,3vw,2.6rem); margin-bottom:.8rem; }
+        .callout-inner p { color:#d3d3d3; margin-bottom:1.3rem; }
+        .callout-inner .tag { color:#fff; background:rgba(193,18,31,.35); }
+        .callout-list { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1rem; list-style:none; margin-bottom:1.5rem; font-size:.95rem; }
+        .callout-list li::before { content:"• "; color:#f05b63; font-weight:700; }
+        .footer-nav { display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; margin:1.3rem 0; }
+        .footer-nav a { color:#eee; text-decoration:underline; text-underline-offset:3px; }
+        footer { color:#bcbcbc; }
+        .modern-form label { font-size:.9rem; font-weight:600; display:block; color:#333; margin-bottom:.35rem; }
+        .modern-form .form-group { margin-bottom:1.1rem; }
+        .modern-form input,.modern-form textarea,.modern-form select { width:100%; padding:.8rem .9rem; border:1px solid #d2d2d2; border-radius:8px; color:#222; font:inherit; background:white; }
+        .modern-form input:focus,.modern-form textarea:focus,.modern-form select:focus { border-color:var(--primary); outline:2px solid #c1121f; outline-offset:1px; }
+        .form-note { font-size:.86rem; color:#666; margin-top:.8rem; }
+        .contact-item a { text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+        .contact-wrapper { transform:none; }
+        .whatsapp-float { animation:none; }
+        /* ===== Duhau: Transportes ===== */
+        .transport-hero { background:linear-gradient(135deg,#121212,#252525); color:#fff; padding:8rem 5% 4rem; }
+        .transport-hero-grid { display:grid; grid-template-columns:1fr 1.08fr; align-items:center; gap:3rem; max-width:1200px; margin:auto; }
+        .transport-hero h1 { font-size:clamp(2.2rem,4.5vw,3.5rem); letter-spacing:-1px; margin-bottom:1rem; }
+        .transport-hero p { color:#d7d7d7; font-size:1.08rem; margin-bottom:1.5rem; max-width:540px; }
+        .transport-hero img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:18px; }
+        .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+        .hero-actions .btn { padding:.8rem 1.25rem; font-size:.9rem; }
+        .hero-actions .btn-outline { color:#fff; border-color:#ccc; }
+        .breadcrumbs { color:#c3c3c3; font-size:.84rem; display:flex; gap:.5rem; align-items:center; margin-bottom:1.2rem; }
+        .breadcrumbs a { text-decoration:underline; }
+        .transport-services { background:#f4f5f7; }
+        .transport-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; }
+        .transport-card { border-radius:16px; background:white; box-shadow:var(--shadow-soft); overflow:hidden; display:flex; flex-direction:column; }
+        .transport-card > img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+        .transport-card.cama > img { object-fit:cover; aspect-ratio:16/10; object-position:center; }
+        .transport-card-body { display:flex; flex-direction:column; padding:1.7rem; flex:1; }
+        .transport-card h3 { font-size:1.48rem; margin-bottom:.4rem; }
+        .transport-card p { color:#575757; margin-bottom:1rem; }
+        .specs { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1rem; }
+        .specs span { display:inline-block; font-weight:600; font-size:.86rem; background:#fce9ea; color:#a60f1a; border-radius:6px; padding:.28rem .65rem; }
+        .transport-card ul { list-style:none; margin-bottom:1.1rem; }
+        .transport-card li { padding:.36rem 0; border-top:1px solid #ececec; color:#444; font-size:.94rem; }
+        .transport-card .btn { margin-top:auto; font-size:.95rem; padding:.75rem 1rem; }
+        .transport-disclaimer { color:#555; font-size:.9rem; margin-top:1.5rem; }
+        .transport-gallery { background:#fff; }
+        .transport-gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
+        .transport-photo { border:1px solid #e6e6e6; border-radius:12px; overflow:hidden; background:#f8f8f8; }
+        .transport-photo a { display:block; }
+        .transport-photo img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+        .transport-photo.portrait img { object-fit:contain; background:#292929; }
+        .transport-photo figcaption { font-size:.9rem; color:#424242; padding:.85rem 1rem; }
+        .transport-steps { background:#f4f5f7; }
+        .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+        .step-card { padding:1.5rem; border-radius:12px; background:#fff; }
+        .step-card strong { display:block; font:700 1.05rem Poppins,sans-serif; color:#121212; margin-bottom:.5rem; }
+        .step-card p { font-size:.96rem; color:#555; }
+        .faq-grid .faq-item h3 { color:var(--primary); font-size:1.05rem; margin-bottom:.5rem; }
+        @media (max-width: 1100px) {
+          .nav-container { padding:.8rem 5%; flex-wrap:wrap; }
+          .nav-toggle { display:block; margin-left:auto; }
+          .nav-links { flex-basis:100%; gap:.15rem; flex-direction:column; align-items:stretch; padding:.25rem 0; }
+          .nav-container.js .nav-links:not(.open) { display:none; }
+          .nav-links a { padding:.65rem 0; }
+          .nav-cta { margin:0; }
+          .transport-hero-grid,.callout-inner { grid-template-columns:1fr; gap:1.6rem; }
+          .transport-hero,.division-hero { padding-top:7rem; }
+          .transport-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
+        @media (max-width:620px) {
+          .nav-container { gap:.6rem; }
+          .logo img { height:34px; max-width:145px; }
+          .nav-toggle { font-size:.85rem; }
+          .nav-cta { font-size:.8rem; padding:.55rem .8rem; }
+          .division-grid,.product-grid,.transport-grid,.steps-grid { grid-template-columns:1fr; }
+          .division-shortcuts { display:flex; gap:.55rem; margin-top:1rem; flex-wrap:wrap; }
+          .division-shortcuts a { border:1px solid #777; color:#fff; padding:.5rem .8rem; border-radius:8px; font-size:.85rem; font-weight:600; }
+          .division-shortcuts a:last-child { background:#c1121f; border-color:#c1121f; }
+          .division-card { min-height:295px; }
+          .division-card-content { padding:1.25rem; }
+          .division-intro h1 { letter-spacing:-.7px; }
+          .division-intro p { font-size:1rem; }
+          .transport-card-body { padding:1.3rem; }
+          .callout-list { grid-template-columns:1fr; }
+          .transport-gallery-grid { gap:.7rem; }
+          .transport-photo figcaption { font-size:.8rem; padding:.65rem; }
+          .contact-wrapper { padding:1.15rem; }
+          .product-content { padding:1.5rem; }
+          .whatsapp-float { width:52px; height:52px; right:13px; bottom:13px; }
+          .footer-nav { gap:1rem; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+          html { scroll-behavior:auto; }
+          *,*::before,*::after { transition:none!important; animation:none!important; }
+        }
+</style>
 </head>
 <body>
-
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <img src="imagenes/logoduhauspa.svg" alt="Duhau SpA Logo">
-            </a>
-            <div class="nav-contact">
-                <span>Llámanos: +56 9 4469 7564</span>
-                <a href="#contacto" class="btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Cotizar</a>
-            </div>
+<a href="#contenido" class="skip-link">Ir al contenido</a>
+<nav aria-label="Navegación principal">
+  <div class="nav-container">
+    <a href="./" class="logo" aria-label="Duhau SpA, inicio"><img src="imagenes/logoduhauspa.svg" alt="Duhau SpA"></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="./" aria-current="page">Inicio</a></li>
+      <li><a href="#productos">Bodegas y containers</a></li>
+      <li><a href="transportes.html">Transportes</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn nav-cta" href="#contacto">Cotizar</a>
+  </div>
+</nav><main id="contenido"><header class="division-hero">
+  <div class="division-wrap">
+    <div class="division-intro">
+      <span class="tag">Osorno, Región de Los Lagos</span>
+      <h1>Bodegas, containers y transporte especializado</h1>
+      <p>Soluciones de almacenamiento y servicios de transporte de carga en un mismo lugar. Conoce las dos divisiones de Duhau SpA.</p>
+      <div class="division-shortcuts"><a href="#productos">Bodegas y containers</a><a href="transportes.html">Transportes</a></div>
+    </div>
+    <div class="division-grid">
+      <article class="division-card">
+        <img src="imagenes/camion-con-contenedores-frontal.avif" alt="Camión Duhau transportando containers" fetchpriority="high">
+        <div class="division-card-content">
+          <h2>Bodegas y containers</h2>
+          <p>Containers marítimos de 20 pies y bodegas modulares de 3 y 4 metros.</p>
+          <a href="#productos" class="btn btn-outline">Ver bodegas y containers</a>
         </div>
-    </nav>
-
-    <header class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <span class="tag">Osorno, Chile</span>
-                <h1>Ingeniería y Espacios Modulares de <span>Alta Calidad</span></h1>
-                <p>Venta de containers marítimos de 20 pies y fabricación de bodegas a medida de 3 y 4 metros. Estructuras sólidas, seguras y de calidad superior en el sur de Chile.</p>
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <a href="#contacto" class="btn">Solicitar Presupuesto</a>
-                    <a href="#productos" class="btn btn-outline" style="color: white; border-color: rgba(255,255,255,0.5);">Ver Soluciones</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="image-container">
-                    <img src="imagenes/camion-con-contenedores-frontal.avif" alt="Camión transportando container Duhau SpA frontal">
-                </div>
-                <div class="trust-badge">
-                    <svg class="trust-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
-                        <path d="M608 64c0-17.7-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32v128h-32V32c0-17.7-14.3-32-32-32H320c-17.7 0-32 14.3-32 32v224h-32V128c0-17.7-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32v320h480v-32c0-17.7 14.3-32 32-32h32V64z"/>
-                    </svg>
-                    <div>
-                        <h4>Calidad Estructural</h4>
-                        <p>Garantía de Duhau Ingeniería</p>
-                    </div>
-                </div>
-            </div>
+      </article>
+      <article class="division-card">
+        <img src="imagenes/30.webp" alt="Flota Duhau SpA con rampla, contenedor y camión pluma" width="1024" height="768">
+        <div class="division-card-content">
+          <h2>Transportes</h2>
+          <p>Cama baja, batea para granos, ramplas planas y camión pluma certificado.</p>
+          <a href="transportes.html" class="btn">Ver servicios de transporte</a>
         </div>
-    </header>
-
-    <section class="benefits container" id="beneficios">
+      </article>
+    </div>
+    <p class="division-note">¿Necesitas asesoría? <a href="#contacto">Solicita una cotización</a>.</p>
+  </div>
+</header>    <section class="benefits container" id="beneficios">
         <div class="section-header text-center">
             <span class="tag">Diferenciales</span>
             <h2 class="section-title">Calidad que nos Diferencia</h2>
@@ -516,14 +655,14 @@
     <section class="products" id="productos">
         <div class="container">
             <div class="section-header text-center">
-                <span class="tag">Modelos</span>
-                <h2 class="section-title">El Espacio que Necesitas</h2>
+                <span class="tag">División de almacenamiento</span>
+                <h2 class="section-title">Bodegas y containers</h2>
             </div>
             <div class="product-grid">
                 
                 <div class="product-card">
                     <div class="product-img-wrapper">
-                        <img src="imagenes/dos-contenedores-con-anuncio.avif" alt="Containers Duhau SpA con anuncio en Pampa">
+                        <img loading="lazy" decoding="async" src="imagenes/dos-contenedores-con-anuncio.avif" alt="Containers Duhau SpA con anuncio en Pampa">
                     </div>
                     <div class="product-content">
                         <h3>Containers de 20 Pies (6m)</h3>
@@ -533,13 +672,13 @@
                             <li>Calidad superior frente a alternativas económicas de la zona.</li>
                             <li>Listos para despliegue y uso inmediato.</li>
                         </ul>
-                        <a href="#contacto" class="btn btn-outline" style="width: 100%;">Cotizar Modelo</a>
+                        <a href="#contacto" data-servicio="Containers de 20 pies" class="btn btn-outline" style="width:100%;">Cotizar Modelo</a>
                     </div>
                 </div>
 
                 <div class="product-card">
                     <div class="product-img-wrapper">
-                        <img src="imagenes/container-abierto.avif" alt="Bodega modular gris perfil frente">
+                        <img loading="lazy" decoding="async" src="imagenes/container-abierto.avif" alt="Bodega modular gris perfil frente">
                     </div>
                     <div class="product-content">
                         <h3>Bodegas Modulares (3 y 4m)</h3>
@@ -549,7 +688,7 @@
                             <li>Piso de terciado de 18mm y sistema de ventilación.</li>
                             <li>Sistema anticorte de candado y puerta a elección (centro o extremos).</li>
                         </ul>
-                        <a href="#contacto" class="btn btn-outline" style="width: 100%;">Cotizar Modelo</a>
+                        <a href="#contacto" data-servicio="Bodegas modulares" class="btn btn-outline" style="width:100%;">Cotizar Modelo</a>
                     </div>
                 </div>
 
@@ -557,36 +696,48 @@
         </div>
     </section>
 
+<section class="division-callout" id="transportes">
+ <div class="container callout-inner">
+  <div>
+   <span class="tag">División de Transportes</span>
+   <h2>Equipos para cada tipo de carga</h2>
+   <p>Conoce las capacidades de nuestra flota y cotiza según el tipo de carga, sus dimensiones y el servicio que necesitas.</p>
+   <ul class="callout-list"><li>Cama baja hasta 30 t</li><li>Batea de 40 m³</li><li>Ramplas planas hasta 28 t</li><li>Camión pluma HIAB 288</li></ul>
+   <a href="transportes.html" class="btn">Conocer la división de Transportes</a>
+  </div>
+  <img src="imagenes/18.webp" alt="Camiones de la empresa durante maniobra con contenedor" width="1024" height="768" loading="lazy" decoding="async">
+ </div>
+</section>
     <section class="gallery-section container" id="galeria">
         <div class="section-header text-center">
-            <span class="tag">Galería de Proyectos</span>
+            <span class="tag">Proyectos de bodegas y containers</span>
             <h2 class="section-title">Infraestructura Real</h2>
             <p class="section-subtitle">Visualiza la calidad y versatilidad de nuestras estructuras modulares en terreno.</p>
         </div>
         <div class="gallery-grid">
             <div class="gallery-item">
-                <img src="imagenes/descargando-container-muelle.avif" alt="Container Duhau Proyecto 1">
+                <img loading="lazy" decoding="async" src="imagenes/descargando-container-muelle.avif" alt="Container Duhau Proyecto 1">
             </div>
             <div class="gallery-item">
-                <img src="imagenes/transportando-container.avif" alt="Container Duhau Proyecto 2">
+                <img loading="lazy" decoding="async" src="imagenes/transportando-container.avif" alt="Container Duhau Proyecto 2">
             </div>
             <div class="gallery-item">
-                <img src="imagenes/camion-llegando-con-container.avif" alt="Container Duhau Proyecto 3">
+                <img loading="lazy" decoding="async" src="imagenes/camion-llegando-con-container.avif" alt="Container Duhau Proyecto 3">
             </div>
             <div class="gallery-item">
-                <img src="imagenes/camion-y-container.avif" alt="Bodega Modular Detalle Trasero">
+                <img loading="lazy" decoding="async" src="imagenes/camion-y-container.avif" alt="Bodega Modular Detalle Trasero">
             </div>
             <div class="gallery-item">
-                <img src="imagenes/container-vista-general.avif" alt="Bodega Modular Detalle Izquierdo">
+                <img loading="lazy" decoding="async" src="imagenes/container-vista-general.avif" alt="Bodega Modular Detalle Izquierdo">
             </div>
             <div class="gallery-item">
-                <img src="imagenes/container-perfil-lateral.avif" alt="Bodega Modular Detalle Interior">
+                <img loading="lazy" decoding="async" src="imagenes/container-perfil-lateral.avif" alt="Bodega Modular Detalle Interior">
             </div>
             <div class="gallery-item">
-                <img src="imagenes/containers-en-fila.avif" alt="Bodega Modular Detalle Cerca Derecho">
+                <img loading="lazy" decoding="async" src="imagenes/containers-en-fila.avif" alt="Bodega Modular Detalle Cerca Derecho">
             </div>
             <div class="gallery-item">
-                <img src="imagenes/container-puerta.avif" alt="Bodega Modular Detalle Derecho Distancia">
+                <img loading="lazy" decoding="async" src="imagenes/container-puerta.avif" alt="Bodega Modular Detalle Derecho Distancia">
             </div>
         </div>
     </section>
@@ -612,7 +763,7 @@
             </div>
             <div class="experience-img">
                 <div class="image-container">
-                    <img src="imagenes/camion-con-contenedores-atras.avif" alt="Camión Duhau SpA con containers detalle trasero">
+                    <img loading="lazy" decoding="async" src="imagenes/camion-con-contenedores-atras.avif" alt="Camión Duhau SpA con containers detalle trasero">
                 </div>
             </div>
         </div>
@@ -621,97 +772,82 @@
     <section class="faq-section container" id="preguntas">
         <div class="section-header text-center">
             <span class="tag">Atención Clientes</span>
-            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <h2 class="section-title">Preguntas frecuentes sobre bodegas</h2>
         </div>
         <div class="faq-grid">
             <div class="faq-item">
-                <h4>¿Qué medidas tienen las bodegas y containers?</h4>
+                <h3>¿Qué medidas tienen las bodegas y containers?</h3>
                 <p>Los containers son marítimos estándar de 20 pies (6 metros). Nuestras bodegas de fabricación propia están disponibles en largos de 3 y 4 metros.</p>
             </div>
             <div class="faq-item">
-                <h4>¿Qué características de seguridad incluyen las bodegas?</h4>
+                <h3>¿Qué características de seguridad incluyen las bodegas?</h3>
                 <p>Están fabricadas con perfiles de 2mm, lata de 0.8mm y cuentan con un sistema especial anticorte para el candado.</p>
             </div>
             <div class="faq-item">
-                <h4>¿Puedo elegir dónde va la puerta en la bodega?</h4>
+                <h3>¿Puedo elegir dónde va la puerta en la bodega?</h3>
                 <p>Sí, al fabricar las bodegas modulares de 3 y 4 metros, te damos la opción de ubicar la puerta en el centro o en uno de los extremos.</p>
             </div>
             <div class="faq-item">
-                <h4>¿Por qué sus containers son mejores que otras opciones locales?</h4>
+                <h3>¿Por qué sus containers son mejores que otras opciones locales?</h3>
                 <p>Nos enfocamos en vender unidades de buena calidad estructural, evitando comercializar las versiones económicas y de baja durabilidad que abundan en la zona.</p>
             </div>
         </div>
     </section>
 
-    <section class="contact-section" id="contacto">
-        <div class="container" style="padding-top: 2rem;">
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <h2>Iniciemos tu Proyecto</h2>
-                    <p style="color: var(--text-muted); font-size: 1.1rem;">Habla directamente con nuestro equipo técnico para recibir asesoría y una cotización precisa.</p>
-                    
-                    <div class="contact-detail">
-                        <div class="contact-item">
-                            <span style="display: block; width: 25px;">📍</span>
-                            <div>
-                                <strong>Centro de Operaciones</strong>
-                                <span>Osorno, Región de Los Lagos</span>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <span style="display: block; width: 25px;">📞</span>
-                            <div>
-                                <strong>Teléfono / WhatsApp</strong>
-                                <span>+56 9 4469 7564</span>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <span style="display: block; width: 25px;">✉️</span>
-                            <div>
-                                <strong>Correo Electrónico</strong>
-                                <span>duhauspa@gmail.com</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="contact-form">
-                    <form action="https://formsubmit.co/duhauspa@gmail.com" method="POST" class="modern-form">
-                    
-                    <input type="hidden" name="_subject" value="🚀 Nueva Cotización Web - Duhau SpA">
-                    <input type="hidden" name="_template" value="box"> <input type="hidden" name="_next" value="https://duhauspa.cl/"> <input type="hidden" name="_captcha" value="true"> <div class="form-group">
-                        <input type="text" id="nombre" name="Nombre" placeholder="Nombre completo o Empresa" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="tel" id="telefono" name="Teléfono" placeholder="Teléfono de Contacto" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="Email" placeholder="Correo electrónico" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="mensaje" name="Mensaje" rows="3" placeholder="Detalles de tu requerimiento (medidas, tipo, ubicación)" required></textarea>
-                    </div>
-                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Solicitar Presupuesto Formal</button>
-                </form>
-                </div>
-            </div>
+<section class="contact-section" id="contacto" aria-labelledby="cotizar-title">
+  <div class="container" style="padding-top:3rem">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h2 id="cotizar-title">Iniciemos tu proyecto</h2>
+        <p style="color:var(--text-muted);font-size:1.05rem">Solicita asesoría y cotización para bodegas, containers o servicios de transporte.</p>
+        <div class="contact-detail">
+          <div class="contact-item"><div><strong>Centro de operaciones</strong>Osorno, Región de Los Lagos</div></div>
+          <div class="contact-item"><div><strong>Teléfono / WhatsApp</strong><a href="tel:+56944697564">+56 9 4469 7564</a></div></div>
+          <div class="contact-item"><div><strong>Correo electrónico</strong><a href="mailto:duhauspa@gmail.com">duhauspa@gmail.com</a></div></div>
         </div>
-    </section>
-
-    <footer>
-        <div class="footer-logo">
-            <img src="imagenes/logoduhauspa.svg" alt="Duhau SpA Logo">
-        </div>
-        <p>Venta de containers de 20 pies y bodegas modulares de 3 y 4 metros en Osorno.</p>
-        <p style="margin-top: 2rem; font-size: 0.85rem; border-top: 1px solid #333; padding-top: 1rem;">
-            &copy; 2026 Duhau SpA. Osorno, Los Lagos, Chile. Todos los derechos reservados.
-        </p>
-    </footer>
-
-    <a href="https://wa.me/56944697564?text=Hola,%20visité%20su%20página%20web%20y%20me%20interesa%20cotizar%20un%20container/bodega." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <a class="btn btn-outline" href="https://wa.me/56944697564?text=Hola%2C%20quisiera%20cotizar%20un%20servicio%20de%20Duhau%20SpA." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+      </div>
+      <div class="contact-form">
+        <form action="https://formsubmit.co/duhauspa@gmail.com" method="POST" class="modern-form">
+          <input type="hidden" name="_subject" value="Nueva cotización web - Duhau SpA">
+          <input type="hidden" name="_template" value="box">
+          <input type="hidden" name="_next" value="https://duhauspa.cl/">
+          <input type="hidden" name="_captcha" value="true">
+          <div class="form-group"><label for="servicio">¿Qué servicio necesitas?</label><select id="servicio" name="Servicio" required><option value="">Selecciona un servicio</option><option value="Containers de 20 pies">Containers de 20 pies</option><option value="Bodegas modulares">Bodegas modulares</option><option value="Transporte en cama baja">Transporte en cama baja</option><option value="Transporte de granos en batea">Transporte de granos en batea</option><option value="Transporte en rampla plana">Transporte en rampla plana</option><option value="Camión pluma / grúa HIAB">Camión pluma / grúa HIAB</option><option value="Otro requerimiento">Otro requerimiento</option></select></div>
+          <div class="form-group"><label for="nombre">Nombre o empresa</label><input type="text" id="nombre" name="Nombre" autocomplete="name" required></div>
+          <div class="form-group"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="Teléfono" autocomplete="tel" required></div>
+          <div class="form-group"><label for="email">Correo electrónico</label><input type="email" id="email" name="Email" autocomplete="email" required></div>
+          <div class="form-group"><label for="mensaje">Detalles del requerimiento</label><textarea id="mensaje" name="Mensaje" rows="4" placeholder="Modelo o servicio, medidas, ubicación y otros detalles." required></textarea></div>
+          <button type="submit" class="btn" style="width:100%;margin-top:.5rem">Solicitar cotización</button>
+          <p class="form-note">Utilizaremos los datos que envíes para responder a tu solicitud.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section></main><footer>
+  <div class="footer-logo"><img src="imagenes/logoduhauspa.svg" alt="Duhau SpA" loading="lazy"></div>
+  <p>Bodegas, containers y transporte de carga en Osorno.</p>
+  <div class="footer-nav"><a href="./#productos">Bodegas y containers</a><a href="transportes.html">Transportes</a><a href="#contacto">Contacto</a></div>
+  <p style="font-size:.85rem;border-top:1px solid #444;padding-top:1rem">&copy; 2026 Duhau SpA. Osorno, Los Lagos, Chile. Todos los derechos reservados.</p>
+</footer>
+<a href="https://wa.me/56944697564?text=Hola%2C%20visit%C3%A9%20su%20p%C3%A1gina%20web%20y%20quisiera%20solicitar%20una%20cotizaci%C3%B3n." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
             <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 413.6c-33.1 0-65.5-8.9-94-25.7l-6.7-4-69.8 18.3L72 334.1l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-2.1-3.6 2.1-3.2 7.6-14.1 2.8-5.6 1.4-10.4-0.4-13.2-1.8-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
-        </svg>
-    </a>
+        </svg></a>
+<script>
+(() => {
+ const nav = document.querySelector('.nav-container');
+ const toggle = document.querySelector('.nav-toggle');
+ const links = document.querySelector('.nav-links');
+ const close = () => { links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); };
+ nav.classList.add('js'); toggle.hidden = false;
+ toggle.addEventListener('click', () => { const expanded = links.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(expanded)); });
+ links.querySelectorAll('a').forEach(a => a.addEventListener('click',close));
+ document.addEventListener('keydown', e => { if(e.key === 'Escape' && links.classList.contains('open')) { close(); toggle.focus(); } });
+ const select = document.getElementById('servicio');
+ document.querySelectorAll('[data-servicio]').forEach(link => link.addEventListener('click', () => {
+    select.value = link.dataset.servicio;
+ }));
+})();
+</script>
 </body>
 </html>
