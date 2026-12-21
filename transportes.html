@@ -544,7 +544,15 @@
         }
         .transport-zoom svg { width:17px; height:17px; }
         .transport-image-link:hover .transport-zoom { background:var(--primary); }
-        .transport-hero img { object-fit:contain; background:#252525; }
+        /* La imagen cabecera conserva su ancho y obtiene la altura del original. */
+        .transport-hero img {
+          width:100%; height:auto; aspect-ratio:auto; object-fit:contain;
+          background:transparent; align-self:center; display:block;
+        }
+        /* Excepción para la cama baja: llenar el marco 4:3, centrando todo el vehículo. */
+        .transport-card.cama .transport-image-link img {
+          object-fit:cover; object-position:27% 50%;
+        }
 
         .transport-card-body { display:flex; flex-direction:column; padding:1.7rem; flex:1; }
         .transport-card h3 { font-size:1.48rem; margin-bottom:.4rem; }
@@ -562,6 +570,19 @@
         .transport-photo { display:flex; flex-direction:column; }
         .transport-photo figcaption { flex:1; }
         .transport-photo figcaption { font-size:.9rem; color:#424242; padding:.85rem 1rem; }
+        /* La foto de granos es 9:16. Su altura coincide con los demás cuadros
+           4:3; el ancho se reduce al 9/16 de esa altura sin mover la celda. */
+        .transport-photo.portrait {
+          width:calc(42.1875% + 1.15625px); min-width:0;
+          justify-self:center; align-self:stretch;
+        }
+        .transport-photo.portrait > .transport-image-link {
+          aspect-ratio:9/16; background:transparent;
+        }
+        .transport-photo.portrait figcaption { text-align:center; padding:.85rem .3rem; }
+        @media (max-width:767px) {
+          .transport-photo.portrait figcaption { font-size:.75rem; padding:.65rem .15rem; overflow-wrap:anywhere; }
+        }
         .transport-steps { background:#f4f5f7; }
         .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
         .step-card { padding:1.5rem; border-radius:12px; background:#fff; }
