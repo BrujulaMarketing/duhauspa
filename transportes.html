@@ -525,8 +525,27 @@
         .transport-services { background:#f4f5f7; }
         .transport-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; }
         .transport-card { border-radius:16px; background:white; box-shadow:var(--shadow-soft); overflow:hidden; display:flex; flex-direction:column; }
-        .transport-card > img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
-        .transport-card.cama > img { object-fit:cover; aspect-ratio:16/10; object-position:center; }
+        /* Marcos uniformes y fotografías completas, sin recorte. */
+        .transport-card > .transport-image-link,
+        .transport-photo > .transport-image-link {
+          position:relative; display:block; width:100%; aspect-ratio:4/3;
+          isolation:isolate; overflow:hidden; background:#e9eaec;
+        }
+        .transport-card .transport-image-link img,
+        .transport-photo .transport-image-link img {
+          position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; object-position:center;
+          border-radius:0;
+        }
+        .transport-image-link:focus-visible { outline:3px solid var(--primary); outline-offset:-3px; z-index:1; }
+        .transport-zoom {
+          position:absolute; right:10px; bottom:10px; display:inline-flex; align-items:center; gap:.4rem;
+          padding:.45rem .62rem; border-radius:7px; background:rgba(18,18,18,.82); color:white;
+          font-size:.75rem; line-height:1; font-weight:600; pointer-events:none;
+        }
+        .transport-zoom svg { width:17px; height:17px; }
+        .transport-image-link:hover .transport-zoom { background:var(--primary); }
+        .transport-hero img { object-fit:contain; background:#252525; }
+
         .transport-card-body { display:flex; flex-direction:column; padding:1.7rem; flex:1; }
         .transport-card h3 { font-size:1.48rem; margin-bottom:.4rem; }
         .transport-card p { color:#575757; margin-bottom:1rem; }
@@ -539,9 +558,9 @@
         .transport-gallery { background:#fff; }
         .transport-gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
         .transport-photo { border:1px solid #e6e6e6; border-radius:12px; overflow:hidden; background:#f8f8f8; }
-        .transport-photo a { display:block; }
-        .transport-photo img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
-        .transport-photo.portrait img { object-fit:contain; background:#292929; }
+        /* Pies de foto alineados aunque ocupen dos líneas. */
+        .transport-photo { display:flex; flex-direction:column; }
+        .transport-photo figcaption { flex:1; }
         .transport-photo figcaption { font-size:.9rem; color:#424242; padding:.85rem 1rem; }
         .transport-steps { background:#f4f5f7; }
         .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
@@ -558,7 +577,7 @@
           .nav-cta { margin:0; }
           .transport-hero-grid,.callout-inner { grid-template-columns:1fr; gap:1.6rem; }
           .transport-hero,.division-hero { padding-top:7rem; }
-          .transport-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
         }
         @media (max-width:620px) {
           .nav-container { gap:.6rem; }
@@ -586,7 +605,59 @@
           html { scroll-behavior:auto; }
           *,*::before,*::after { transition:none!important; animation:none!important; }
         }
-</style>
+
+        /* Visor de fotografías, sin dependencias externas. */
+        @media (max-width:767px) {
+          .transport-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+          .transport-zoom { right:7px; bottom:7px; padding:.4rem; }
+          .transport-zoom span { display:none; }
+        }
+        body.transport-viewer-open { overflow:hidden; }
+        .transport-lightbox {
+          position:fixed; inset:0; margin:auto; padding:0; border:1px solid #555;
+          width:min(1120px,calc(100% - 24px)); height:min(880px,calc(100% - 24px));
+          max-width:none; max-height:none; background:#171717; color:#fff;
+          border-radius:14px; overflow:hidden; box-shadow:0 24px 80px rgba(0,0,0,.65);
+        }
+        .transport-lightbox[open] {
+          display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+        }
+        .transport-lightbox::backdrop { background:rgba(0,0,0,.91); }
+        .transport-lightbox-header {
+          display:flex; justify-content:space-between; align-items:center; gap:1rem;
+          padding:.8rem 1rem; background:#212121; border-bottom:1px solid #393939;
+        }
+        .transport-lightbox-title { font-size:clamp(.85rem,2vw,1.08rem); font-weight:600; line-height:1.4; }
+        .transport-lightbox-stage {
+          min-height:0; min-width:0; display:flex; align-items:center; justify-content:center;
+          padding:12px; background:#101010; touch-action:pan-y pinch-zoom;
+        }
+        .transport-lightbox-stage img {
+          display:block; width:100%; height:100%; max-width:100%; max-height:100%;
+          object-fit:contain; object-position:center;
+        }
+        .transport-lightbox-controls {
+          display:flex; justify-content:space-between; align-items:center; gap:8px;
+          padding:.75rem 1rem; border-top:1px solid #393939; background:#212121;
+        }
+        .transport-lightbox-button {
+          display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+          color:white; background:#333; min-height:44px; min-width:44px; padding:.55rem .85rem;
+          border:1px solid #5c5c5c; border-radius:8px; cursor:pointer;
+          font:inherit; font-size:.9rem; font-weight:600; line-height:1;
+        }
+        .transport-lightbox-button:hover { background:var(--primary); border-color:var(--primary); }
+        .transport-lightbox-button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+        .transport-lightbox-button svg { width:20px; height:20px; flex:none; }
+        .transport-lightbox-counter { color:#ddd; font-size:.85rem; text-align:center; white-space:nowrap; }
+        @media (max-width:520px) {
+          .transport-lightbox { width:calc(100% - 12px); height:calc(100% - 12px); border-radius:10px; }
+          .transport-lightbox-header,.transport-lightbox-controls { padding:.55rem .65rem; }
+          .transport-lightbox-stage { padding:6px; }
+          .transport-lightbox-button { padding:.5rem .7rem; font-size:.8rem; }
+        }
+
+  </style>
 </head>
 <body>
 <a href="#contenido" class="skip-link">Ir al contenido</a>
@@ -618,7 +689,7 @@
   <div class="container">
     <div class="section-header text-center"><h2 class="section-title">Servicios de transporte e izaje</h2><p class="section-subtitle">Selecciona el equipo adecuado para tu requerimiento y solicita una cotización.</p></div>
     <div class="transport-grid"><article class="transport-card cama">
-      <img src="imagenes/15.webp" alt="Camión Duhau con cama baja roja y módulo transportado" width="1024" height="576" loading="lazy" decoding="async">
+      <a class="transport-image-link" data-lightbox-group="servicios" href="imagenes/15.webp" target="_blank" rel="noopener" aria-label="Ampliar fotografía: Camión Duhau con cama baja roja y módulo transportado"><img src="imagenes/15.webp" alt="Camión Duhau con cama baja roja y módulo transportado" width="1024" height="576" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a>
       <div class="transport-card-body">
         <h3>Transporte en cama baja</h3><p>Traslado de maquinaria agrícola y cargas compatibles con la plataforma.</p>
         <div class="specs"><span>Hasta 30 t</span><span>10 m de largo</span><span>2,8 m de ancho</span></div>
@@ -626,7 +697,7 @@
         <a href="#contacto" data-servicio="Transporte en cama baja" class="btn btn-outline">Cotizar este servicio</a>
       </div>
     </article><article class="transport-card ">
-      <img src="imagenes/21.webp" alt="Tractocamión Scania Duhau con batea negra" width="1024" height="768" loading="lazy" decoding="async">
+      <a class="transport-image-link" data-lightbox-group="servicios" href="imagenes/21.webp" target="_blank" rel="noopener" aria-label="Ampliar fotografía: Tractocamión Scania Duhau con batea negra"><img src="imagenes/21.webp" alt="Tractocamión Scania Duhau con batea negra" width="1024" height="768" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a>
       <div class="transport-card-body">
         <h3>Batea para granos</h3><p>Transporte de granos y otras cargas a granel compatibles con la batea.</p>
         <div class="specs"><span>40 m³ de volumen</span></div>
@@ -634,7 +705,7 @@
         <a href="#contacto" data-servicio="Transporte de granos en batea" class="btn btn-outline">Cotizar este servicio</a>
       </div>
     </article><article class="transport-card ">
-      <img src="imagenes/16.webp" alt="Camión Scania Duhau con rampla plana" width="1024" height="768" loading="lazy" decoding="async">
+      <a class="transport-image-link" data-lightbox-group="servicios" href="imagenes/16.webp" target="_blank" rel="noopener" aria-label="Ampliar fotografía: Camión Scania Duhau con rampla plana"><img src="imagenes/16.webp" alt="Camión Scania Duhau con rampla plana" width="1024" height="768" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a>
       <div class="transport-card-body">
         <h3>Ramplas planas y portacontenedores</h3><p>Traslado de contenedores y cargas sobre plataformas planas.</p>
         <div class="specs"><span>12,4 m y 9 m</span><span>Hasta 28 t</span></div>
@@ -642,7 +713,7 @@
         <a href="#contacto" data-servicio="Transporte en rampla plana" class="btn btn-outline">Cotizar este servicio</a>
       </div>
     </article><article class="transport-card ">
-      <img src="imagenes/28.webp" alt="Camión pluma Duhau realizando una maniobra de izaje" width="1024" height="768" loading="lazy" decoding="async">
+      <a class="transport-image-link" data-lightbox-group="servicios" href="imagenes/28.webp" target="_blank" rel="noopener" aria-label="Ampliar fotografía: Camión pluma Duhau realizando una maniobra de izaje"><img src="imagenes/28.webp" alt="Camión pluma Duhau realizando una maniobra de izaje" width="1024" height="768" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a>
       <div class="transport-card-body">
         <h3>Camión pluma HIAB 288</h3><p>Servicios de izaje, carga y descarga con grúa HIAB 288 certificada.</p>
         <div class="specs"><span>Hasta 9 t al costado</span><span>20 y 40 pies</span></div>
@@ -655,8 +726,8 @@
 </section>
 <section class="transport-gallery" id="galeria-transportes">
   <div class="container">
-    <div class="section-header text-center"><h2 class="section-title">Nuestra flota en terreno</h2><p class="section-subtitle">Fotografías reales de los equipos y trabajos de Duhau SpA.</p></div>
-    <div class="transport-gallery-grid"><figure class="transport-photo"><a href="imagenes/1.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Transporte de contenedores"><img src="imagenes/1.webp" width="1024" height="768" alt="Camión Volvo y rampla con contenedor marítimo" loading="lazy" decoding="async"></a><figcaption>Transporte de contenedores</figcaption></figure><figure class="transport-photo"><a href="imagenes/14.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Traslado de maquinaria en rampla plana"><img src="imagenes/14.webp" width="1024" height="768" alt="Maquinaria de construcción asegurada sobre una rampla plana" loading="lazy" decoding="async"></a><figcaption>Traslado de maquinaria en rampla plana</figcaption></figure><figure class="transport-photo portrait"><a href="imagenes/25.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Descarga de granos"><img src="imagenes/25.webp" width="576" height="1024" alt="Batea durante la descarga de granos" loading="lazy" decoding="async"></a><figcaption>Descarga de granos</figcaption></figure><figure class="transport-photo"><a href="imagenes/10.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Izaje de estructuras modulares"><img src="imagenes/10.webp" width="1024" height="768" alt="Camión pluma con una estructura modular suspendida" loading="lazy" decoding="async"></a><figcaption>Izaje de estructuras modulares</figcaption></figure><figure class="transport-photo"><a href="imagenes/27.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Trabajos con canastillo"><img src="imagenes/27.webp" width="1024" height="768" alt="Camión pluma con canastillo elevado" loading="lazy" decoding="async"></a><figcaption>Trabajos con canastillo</figcaption></figure><figure class="transport-photo"><a href="imagenes/30.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Flota de transporte Duhau"><img src="imagenes/30.webp" width="1024" height="768" alt="Camiones Duhau con rampla y camión pluma" loading="lazy" decoding="async"></a><figcaption>Flota de transporte Duhau</figcaption></figure></div>
+    <div class="section-header text-center"><h2 class="section-title">Nuestra flota en terreno</h2><p class="section-subtitle">Fotografías reales de los equipos y trabajos de Duhau SpA. Pulsa una imagen para verla completa.</p></div>
+    <div class="transport-gallery-grid"><figure class="transport-photo"><a class="transport-image-link" data-lightbox-group="galeria" href="imagenes/1.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Transporte de contenedores"><img src="imagenes/1.webp" width="1024" height="768" alt="Camión Volvo y rampla con contenedor marítimo" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a><figcaption>Transporte de contenedores</figcaption></figure><figure class="transport-photo"><a class="transport-image-link" data-lightbox-group="galeria" href="imagenes/14.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Traslado de maquinaria en rampla plana"><img src="imagenes/14.webp" width="1024" height="768" alt="Maquinaria de construcción asegurada sobre una rampla plana" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a><figcaption>Traslado de maquinaria en rampla plana</figcaption></figure><figure class="transport-photo portrait"><a class="transport-image-link" data-lightbox-group="galeria" href="imagenes/25.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Descarga de granos"><img src="imagenes/25.webp" width="576" height="1024" alt="Batea durante la descarga de granos" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a><figcaption>Descarga de granos</figcaption></figure><figure class="transport-photo"><a class="transport-image-link" data-lightbox-group="galeria" href="imagenes/10.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Izaje de estructuras modulares"><img src="imagenes/10.webp" width="1024" height="768" alt="Camión pluma con una estructura modular suspendida" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a><figcaption>Izaje de estructuras modulares</figcaption></figure><figure class="transport-photo"><a class="transport-image-link" data-lightbox-group="galeria" href="imagenes/27.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Trabajos con canastillo"><img src="imagenes/27.webp" width="1024" height="768" alt="Camión pluma con canastillo elevado" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a><figcaption>Trabajos con canastillo</figcaption></figure><figure class="transport-photo"><a class="transport-image-link" data-lightbox-group="galeria" href="imagenes/30.webp" target="_blank" rel="noopener" aria-label="Ver fotografía ampliada: Flota de transporte Duhau"><img src="imagenes/30.webp" width="1024" height="768" alt="Camiones Duhau con rampla y camión pluma" loading="lazy" decoding="async"><span class="transport-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6m-3-3v6"/></svg><span>Ampliar</span></span></a><figcaption>Flota de transporte Duhau</figcaption></figure></div>
   </div>
 </section>
 <section class="transport-steps">
@@ -738,5 +809,106 @@
  }));
 })();
 </script>
+
+<dialog class="transport-lightbox" id="transport-lightbox" aria-labelledby="transport-lightbox-title">
+  <div class="transport-lightbox-header">
+    <p class="transport-lightbox-title" id="transport-lightbox-title">Fotografía ampliada</p>
+    <button type="button" class="transport-lightbox-button" id="transport-lightbox-close" aria-label="Cerrar galería">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="transport-lightbox-stage" id="transport-lightbox-stage">
+    <img id="transport-lightbox-image" alt="">
+  </div>
+  <div class="transport-lightbox-controls">
+    <button class="transport-lightbox-button" id="transport-lightbox-prev" type="button" aria-label="Fotografía anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> Anterior
+    </button>
+    <p class="transport-lightbox-counter" id="transport-lightbox-counter" aria-live="polite" aria-atomic="true"></p>
+    <button class="transport-lightbox-button" id="transport-lightbox-next" type="button" aria-label="Fotografía siguiente">
+      Siguiente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const modal = document.getElementById('transport-lightbox');
+  if (!modal || typeof modal.showModal !== 'function') return;
+  const photo = document.getElementById('transport-lightbox-image');
+  const title = document.getElementById('transport-lightbox-title');
+  const counter = document.getElementById('transport-lightbox-counter');
+  const closeButton = document.getElementById('transport-lightbox-close');
+  const prevButton = document.getElementById('transport-lightbox-prev');
+  const nextButton = document.getElementById('transport-lightbox-next');
+  const stage = document.getElementById('transport-lightbox-stage');
+  const links = Array.from(document.querySelectorAll('[data-lightbox-group]'));
+  let group = [], index = 0, opener = null, startX = null, startY = null;
+
+  function render() {
+    const link = group[index];
+    const thumb = link.querySelector('img');
+    const caption = link.closest('figure')?.querySelector('figcaption')?.textContent.trim()
+      || link.closest('article')?.querySelector('h3')?.textContent.trim() || thumb.alt;
+    photo.alt = thumb.alt;
+    photo.src = link.getAttribute('href');
+    title.textContent = caption;
+    counter.textContent = (index + 1) + ' de ' + group.length;
+  }
+  function move(delta) {
+    if (!modal.open || group.length < 2) return;
+    index = (index + delta + group.length) % group.length;
+    render();
+  }
+  links.forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      group = links.filter(item => item.dataset.lightboxGroup === link.dataset.lightboxGroup);
+      index = group.indexOf(link);
+      opener = link;
+      render();
+      modal.showModal();
+      document.body.classList.add('transport-viewer-open');
+      closeButton.focus();
+    });
+  });
+  closeButton.addEventListener('click', () => modal.close());
+  prevButton.addEventListener('click', () => move(-1));
+  nextButton.addEventListener('click', () => move(1));
+  modal.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
+  });
+  modal.addEventListener('click', event => {
+    if (event.target === modal) {
+      const bounds = modal.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) modal.close();
+    }
+  });
+  modal.addEventListener('close', () => {
+    document.body.classList.remove('transport-viewer-open');
+    photo.removeAttribute('src');
+    if (opener) opener.focus({preventScroll:true});
+    opener = null;
+    startX = startY = null;
+  });
+  stage.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) { startX = startY = null; return; }
+    startX = event.touches[0].clientX; startY = event.touches[0].clientY;
+  }, {passive:true});
+  stage.addEventListener('touchend', event => {
+    if (startX === null || startY === null || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - startX;
+    const dy = event.changedTouches[0].clientY - startY;
+    startX = startY = null;
+    if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  stage.addEventListener('touchcancel', () => { startX = startY = null; }, {passive:true});
+})();
+</script>
+
 </body>
 </html>
